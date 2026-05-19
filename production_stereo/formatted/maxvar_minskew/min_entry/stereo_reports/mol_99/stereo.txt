@@ -1,0 +1,5 @@
+=== STEREOCENTERS ===
+None
+
+=== DOUBLE BONDS (E/Z) ===
+None

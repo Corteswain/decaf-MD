@@ -1,0 +1,8 @@
+=== STEREOCENTERS ===
+C 17 neighbors=[13, 41, 46, 49] S
+C 23 neighbors=[7, 20, 28, 34] R
+C 41 neighbors=[15, 17, 29, 40] R
+C 46 neighbors=[3, 8, 17, 35] S
+
+=== DOUBLE BONDS (E/Z) ===
+None
