@@ -1,0 +1,46 @@
+# This is a decorrelation/stereochemistry MD dataset-generation project.
+# Only code and container build recipes are tracked -- containers (.sif),
+# consolidated datasets (.hdf5/.h5), per-run result reports/plots (.txt/.png)
+# and any raw MD output are excluded. Everything excluded here regenerates by
+# rerunning simulate.py (per directory) via its start_run(s).slurm.
+#
+# Strategy: ignore everything by default, then explicitly allow-list the
+# paths that should be tracked.
+
+# Ignore everything...
+*
+# ...but let git look inside every directory so the rules below can apply.
+!*/
+
+# --- This file, container build recipes, and the code bundle ---
+!/.gitignore
+!/analysis.def
+!/openmm.def
+!/subset_dataloading.zip
+
+# --- convergence_boxsize: script + small molecule inputs ---
+!/convergence_boxsize/*.py
+!/convergence_boxsize/*.slurm
+!/convergence_boxsize/*.sdf
+
+# --- dataloading package (shared code, also duplicated under production_test_set) ---
+!/dataloading/**/*.py
+!/production_test_set/dataloading/**/*.py
+
+# --- production_stereo: scripts only ---
+!/production_stereo/*.py
+!/production_stereo/*.sh
+!/production_stereo/*.slurm
+!/production_stereo/max_max/*.py
+!/production_stereo/max_max/*.slurm
+!/production_stereo/max_min/*.py
+!/production_stereo/max_min/*.slurm
+!/production_stereo/min_max/*.py
+!/production_stereo/min_max/*.slurm
+!/production_stereo/min_min/*.py
+!/production_stereo/min_min/*.slurm
+
+# --- production_test_set: scripts only ---
+!/production_test_set/*.py
+!/production_test_set/*.sh
+!/production_test_set/*.slurm

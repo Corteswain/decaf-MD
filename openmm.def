@@ -1,0 +1,47 @@
+Bootstrap: docker
+From: condaforge/mambaforge:latest
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+
+    echo "Updating system"
+    apt-get update
+    apt-get install -y git wget
+
+    echo "Creating OpenMM environment"
+
+    mamba create -y -n openmm -c conda-forge \
+        python=3.12 \
+        openmm=8.1.* \
+        openmmtools \
+        openmmforcefields \
+        mdtraj \
+        numpy=1.26 \
+        scipy \
+        pandas \
+        matplotlib \
+        rdkit=2023.* \
+        parmed \
+	setuptools=81.0.0 \
+	pdbfixer \
+	h5py \
+	more-itertools
+
+    # Ensure setuptools is installed in the environment
+    /opt/conda/bin/conda run -n openmm conda install -y -c conda-forge setuptools
+    /opt/conda/bin/conda run -n openmm pip install --upgrade setuptools
+
+    echo "Activate environment automatically"
+    echo "source /opt/conda/etc/profile.d/conda.sh" >> /environment
+    echo "conda activate openmm" >> /environment
+
+
+%environment
+    export LC_ALL=C
+    export LANG=C
+    source /opt/conda/etc/profile.d/conda.sh
+    conda activate openmm
+
+
+%runscript
+    exec python "$@"

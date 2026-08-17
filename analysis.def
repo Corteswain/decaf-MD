@@ -1,0 +1,57 @@
+Bootstrap: docker
+From: condaforge/mambaforge:latest
+
+%post
+
+    apt-get update
+    apt-get install -y git wget
+
+    echo "Creating analysis environment"
+
+    mamba create -y -n analysis -c conda-forge \
+        python=3.12 \
+        numpy \
+        scipy \
+        pandas \
+        matplotlib \
+        seaborn \
+        scikit-learn \
+        statsmodels \
+        numba \
+        networkx \
+        tqdm \
+        h5py \
+        pyyaml \
+        mdtraj \
+        mdanalysis \
+        freud \
+        nglview \
+        py3dmol \
+        rdkit \
+        pymbar \
+        dask \
+        xarray \
+        sympy \
+        plotly \
+        umap-learn \
+        hdbscan \
+        torchvision \
+        torchaudio \
+        lightgbm \
+        xgboost \
+        jupyterlab \
+        ipython
+#        pytorch \
+#        tensorflow \
+#        jax \
+#        jaxlib \
+
+    echo "source /opt/conda/etc/profile.d/conda.sh" >> /environment
+    echo "conda activate analysis" >> /environment
+
+
+%environment
+    source /opt/conda/etc/profile.d/conda.sh
+    conda activate analysis
+
+
