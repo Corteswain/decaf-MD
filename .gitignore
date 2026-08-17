@@ -12,8 +12,10 @@
 # ...but let git look inside every directory so the rules below can apply.
 !*/
 
-# --- This file, container build recipes, and the code bundle ---
+# --- This file, docs/license, container build recipes, and the code bundle ---
 !/.gitignore
+!/README.md
+!/LICENSE
 !/analysis.def
 !/openmm.def
 !/subset_dataloading.zip
